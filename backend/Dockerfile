@@ -12,7 +12,7 @@ RUN dotnet restore src/OpenQuiz.Api/OpenQuiz.Api.csproj
 COPY . .
 RUN dotnet publish src/OpenQuiz.Api/OpenQuiz.Api.csproj -c Release -o /app /p:UseAppHost=false
 
-FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS runtime
+FROM mcr.microsoft.com/dotnet/aspnet:11.0 AS runtime
 WORKDIR /app
 
 # The container healthcheck needs an HTTP client; the runtime image ships none.
